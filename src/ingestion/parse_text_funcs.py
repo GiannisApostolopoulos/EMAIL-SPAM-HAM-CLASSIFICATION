@@ -65,11 +65,11 @@ def get_weekday_sent(text: str) -> str:
     return date_matches[0] if len(date_matches) == 1 else None
 
 
+# ================== Subject-related funcs ==================
 def is_reply(text: str) -> bool:
     return "Subject: Re: " in text
 
 
-# ================== Subject-related funcs ==================
 def subject_non_ascii_ratio(text: str) -> float:
     """Return the ratio of non ASCII to total characters in the subject of the email"""
 
