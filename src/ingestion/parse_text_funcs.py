@@ -1,5 +1,8 @@
 
 import re
+import string
+from html import unescape
+from email.utils import parseaddr
 
 
 # ================== Length of email related funcs ==================
@@ -110,5 +113,96 @@ def subject_punctuation_density(text: str) -> float:
     total_words = len(title.split())
     num_puncs = len([c for c in title if c in ".,?!;:"])
     return num_puncs / total_words if total_words else 0
+
+
+# ================== Content-related funcs ==================
+def number_of_links(text: str) -> int:
+    """Count the number of links (and hyperlinks) contained in the email"""
+    return text.count("http")
+
+
+def empty_to_total_lines_ratio(text: str) -> float:
+    """Will be implemented in the pipeline using the result of the two respective method"""
+    pass
+
+
+def capitalization_frequency(text: str) -> float:
+    """Number of words that are full capital, to total number of words"""
+    words = text.split()
+    n_capitals = len(word for word in words if word.isupper)
+    return n_capitals / len(words) if words else None
+
+
+def perc_lines_beginning_greater_than(text: str) -> float:
+    """Get the percentage of lines in the email beginning with '>' (omitting empty lines)"""
+    total, count = 0, 0
+    for line in [s for s in text.splitlines() if s]:
+        if line.startswith('>'):
+            count += 1
+        total += 1
+    return count / total if total else None
+
+
+def avg_word_length(words: list[str]) -> float:
+    """Param: 'words' will be the text.split() result"""
+    num = sum(len(word) for word in words)
+    denom = len(words)
+    return num / denom if denom else None
+
+
+def unique_word_ratio(words: list[str]) -> float:
+    """Unique words vs total words ratio. Param: 'words' will be the text.split() result"""
+    total = len(words)
+    unique = len(set(words))
+    return unique / total if total else None
+
+
+def punctuation_count(text: str) -> int:
+    """Count the literal number of punctuation characters in the email"""
+    return len(''.join(char for char in text if char in string.punctuation))
+
+
+# ================== Body structure & HTML ==================
+def has_html(text: str) -> bool: 
+    return ('<html' or '<HTML') in text
+
+
+def html_tags_count(text: str) -> int:
+    """Count how many closing HTML tags are present"""
+    return text.count('</')
+
+
+def img_tags_count(text: str) -> int:
+    return text.count('<img>')
+
+
+def visible_to_markup_ratio(text: str) -> float:
+    """Calculate the ratio of visible text characters to HTML markup characters."""
+    markup = re.findall(r'<[^>]+>', text)
+    markup_length = sum(len(tag) for tag in markup)
+
+    visible_text = re.sub(r'<[^>]+>', '', text)
+    visible_text = unescape(visible_text)
+
+    if markup_length == 0:
+        return 0.0
+
+    return len(visible_text) / markup_length
+
+
+# ================== Header-related funcs ==================
+def return_path_and_from_align(text: str) -> bool:
+    """Check whether the Return-Path and From email addresses match."""
+    return_path = re.search(r"(?im)^Return-Path:\s*(.*?)\s*$", text)
+    from_header = re.search(r"(?im)^From:\s*(.*?)\s*$", text)
+
+    if not return_path or not from_header:
+        return False
+
+    return_addr = parseaddr(return_path.group(1))[1]
+    from_addr = parseaddr(from_header.group(1))[1]
+
+    return bool(return_addr and from_addr and
+                return_addr.casefold() == from_addr.casefold())
 
 
