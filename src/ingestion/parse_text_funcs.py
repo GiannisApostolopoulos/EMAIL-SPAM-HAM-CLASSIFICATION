@@ -38,6 +38,8 @@ def get_local_time_sent(text: str) -> int:
 
 def determine_day_bucket(time: int) -> int:
     match time:
+        case None:
+            return None
         case n if 4 <= n < 7:       # Very early
             return 1
         case n if 7 <= n < 11:      # Early
@@ -48,8 +50,6 @@ def determine_day_bucket(time: int) -> int:
             return 4
         case n if n == 23 or n < 4: # Very late
             return 5
-        case None:
-            return None
         case _:
             return None
 
@@ -129,7 +129,7 @@ def empty_to_total_lines_ratio(text: str) -> float:
 def capitalization_frequency(text: str) -> float:
     """Number of words that are full capital, to total number of words"""
     words = text.split()
-    n_capitals = len(word for word in words if word.isupper)
+    n_capitals = len([word for word in words if word.isupper])
     return n_capitals / len(words) if words else None
 
 

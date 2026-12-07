@@ -58,6 +58,8 @@ def vectorize_email(email_text):
 
 def X_compute():
 
+    os.makedirs(NUMERICAL_DATA, exist_ok=True)
+
     # number of valid entries
     n_spam = sum(1 for entry in os.scandir(SPAM_EMAILS_PATH) if entry.is_file())
     n_ham = sum(1 for entry in os.scandir(HAM_EMAILS_PATH) if entry.is_file())
@@ -86,3 +88,6 @@ def X_compute():
     np.save(NUMERICAL_DATA / "X.npy", X)
     np.save(NUMERICAL_DATA / "y.npy", y)
 
+
+if __name__ == "__main__":
+    X_compute()
