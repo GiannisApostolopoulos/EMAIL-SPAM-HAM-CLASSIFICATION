@@ -4,7 +4,7 @@ import numpy as np
 from src.ingestion.parse_text_funcs import *
 from src.config import DATA_DIR, NUMERICAL_DATA, SPAM_EMAILS_PATH, HAM_EMAILS_PATH
 
-features = 21 # Update this counter with the current number of features
+features = 19 # Update this counter with the current number of features
 
 def vectorize_email(email_text):
     """"""
@@ -24,34 +24,32 @@ def vectorize_email(email_text):
     vector[3] = determine_day_bucket(time_sent)
     week_day = get_weekday_sent(email_text)
     days_match = {'Mon': 0, 'Tue': 1, 'Wed': 2, 'Thu': 3, 'Fri': 4, 'Sat': 5, 'Sun': 6}
-    day_num = days_match.get(week_day.capitalize(), -1) if week_day else -1
+    day_num = days_match.get(week_day.capitalize(), -1) if week_day else None
     vector[4] = day_num
 
     # Subject-related coordinates
     reply = is_reply(email_text)
     vector[5] = int(reply)
-    vector[6] = subject_non_ascii_ratio(email_text)
-    vector[7] = subject_capitalization_ratio(email_text)
-    vector[8] = subject_punctuation_density(email_text)
+    vector[6] = subject_capitalization_ratio(email_text)
+    vector[7] = subject_punctuation_density(email_text)
 
     # Content-related coordinates
-    vector[9] = number_of_links(email_text)
+    vector[8] = number_of_links(email_text)
     empty_total_ratio = (total_lines - non_empty_lines) / total_lines if total_lines else 0.0
-    vector[10] = empty_total_ratio
-    vector[11] = capitalization_frequency(email_text)
-    vector[12] = perc_lines_beginning_greater_than(email_text)
-    vector[13] = avg_word_length(words_list)
-    vector[14] = unique_word_ratio(words_list)
-    vector[15] = punctuation_count(email_text)
+    vector[9] = empty_total_ratio
+    vector[10] = capitalization_frequency(email_text)
+    vector[11] = perc_lines_beginning_greater_than(email_text)
+    vector[12] = avg_word_length(words_list)
+    vector[13] = unique_word_ratio(words_list)
+    vector[14] = punctuation_count(email_text)
 
     # Structure-related coordinates
-    vector[16] = int(has_html(email_text))
-    vector[17] = html_tags_count(email_text)
-    vector[18] = img_tags_count(email_text)
-    vector[19] = visible_to_markup_ratio(email_text)
+    vector[15] = int(has_html(email_text))
+    vector[16] = html_tags_count(email_text)
+    vector[17] = visible_to_markup_ratio(email_text)
 
     # Header-related coordinates
-    vector[20] = int(return_path_and_from_align(email_text))
+    vector[18] = int(return_path_and_from_align(email_text))
 
     return vector
 

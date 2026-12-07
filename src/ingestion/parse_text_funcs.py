@@ -79,9 +79,10 @@ def subject_non_ascii_ratio(text: str) -> float:
     if len(subject_matches) != 1:
         return None
     title = subject_matches[0]
-    total = len(title.replace(' ', ''))
-    num_ascii = len([c for c in title if 0<=ord(c)<=127])
-    return (total - num_ascii) / total if total else 0
+    clean = title.replace(' ', '')
+    total = len(clean)
+    num_ascii = len([c for c in clean if ord(c) <= 127])
+    return (total - num_ascii) / total if total else 0.0
 
 
 def subject_capitalization_ratio(text: str) -> float:
@@ -129,7 +130,7 @@ def empty_to_total_lines_ratio(text: str) -> float:
 def capitalization_frequency(text: str) -> float:
     """Number of words that are full capital, to total number of words"""
     words = text.split()
-    n_capitals = len([word for word in words if word.isupper])
+    n_capitals = len([word for word in words if word.isupper()])
     return n_capitals / len(words) if words else None
 
 
@@ -164,7 +165,7 @@ def punctuation_count(text: str) -> int:
 
 # ================== Body structure & HTML ==================
 def has_html(text: str) -> bool: 
-    return ('<html' or '<HTML') in text
+    return '<html' in text.lower()
 
 
 def html_tags_count(text: str) -> int:

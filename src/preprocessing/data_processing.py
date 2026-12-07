@@ -14,13 +14,16 @@ new_vector = vector.copy()
 mask = np.isnan(new_matrix[:, 3])
 new_matrix[mask, 3] = 3
 
+# Replace NaN values in column 4 (day of week) with mode
+col4 = new_matrix[:, 4]
+nan4 = np.isnan(col4)
+mode = np.bincount(col4[~nan4].astype(int)).argmax()
+new_matrix[nan4, 4] = mode
+
 # Delete rows with NaN values in columns 6, 7, and 8
 mask = np.isnan(new_matrix[:, 6:9]).any(axis=1)
 new_matrix = new_matrix[~mask]
 new_vector = new_vector[~mask]
-
-# Remove columns 11 (all ones) and 18 (all zeros)
-new_matrix = np.delete(new_matrix, [11, 18], axis=1)
 
 # Remove duplicate rows from both X and y
 unique_mask = ~pd.DataFrame(new_matrix).duplicated(keep="first").to_numpy()
@@ -28,7 +31,7 @@ new_matrix = new_matrix[unique_mask]
 new_vector = new_vector[unique_mask]
 
 # Save cleaned arrays 
-np.save(NUMERICAL_DATA / "X_new.npy", new_matrix)
-np.save(NUMERICAL_DATA / "y_new.npy", new_vector)
+np.save(NUMERICAL_DATA / "X_clean.npy", new_matrix)
+np.save(NUMERICAL_DATA / "y_clean.npy", new_vector)
 
 print(f"Saved X_new: {new_matrix.shape}, y_new: {new_vector.shape}")
