@@ -7,6 +7,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT/"data"
 ZIPFILES_PATH = DATA_DIR / "zipfiles"
 RAW_FILES_PATH = DATA_DIR / "emails"
+SPAM_EMAILS_PATH = DATA_DIR / "all_spam"
+HAM_EMAILS_PATH = DATA_DIR / "all_ham"
+NUMERICAL_DATA = DATA_DIR / "numerical"
 
 
 # Download links
