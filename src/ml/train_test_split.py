@@ -1,0 +1,25 @@
+
+from sklearn.model_selection import train_test_split
+import numpy as np
+from src.config import NUMERICAL_DATA
+
+
+x_clean_path = None
+y_clean_path = None
+
+X = np.load(x_clean_path)
+y = np.load(y_clean_path)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, 
+    y, 
+    test_size=0.2,
+    stratify=y,
+    random_state=42,
+    shuffle=True
+)
+
+np.save(NUMERICAL_DATA / "X_train", X_train)
+np.save(NUMERICAL_DATA / "y_train", y_train)
+np.save(NUMERICAL_DATA / "X_test", X_test)
+np.save(NUMERICAL_DATA / "y_test", y_test)
