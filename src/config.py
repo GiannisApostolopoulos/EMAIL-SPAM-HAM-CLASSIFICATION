@@ -21,3 +21,4 @@ LINKS = [
     ("https://spamassassin.apache.org/old/publiccorpus/20030228_spam_2.tar.bz2", "20030228_spam_2.tar.bz2"),
     ("https://spamassassin.apache.org/old/publiccorpus/20050311_spam_2.tar.bz2", "20050311_spam_2.tar.bz2")
 ]
+
