@@ -4,8 +4,8 @@ import numpy as np
 from src.config import NUMERICAL_DATA
 
 
-x_clean_path = None
-y_clean_path = None
+x_clean_path = NUMERICAL_DATA / "X_clean.npy"
+y_clean_path = NUMERICAL_DATA / "y_clean.npy"
 
 X = np.load(x_clean_path)
 y = np.load(y_clean_path)

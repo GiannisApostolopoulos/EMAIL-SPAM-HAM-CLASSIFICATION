@@ -10,6 +10,7 @@ RAW_FILES_PATH = DATA_DIR / "emails"
 SPAM_EMAILS_PATH = DATA_DIR / "all_spam"
 HAM_EMAILS_PATH = DATA_DIR / "all_ham"
 NUMERICAL_DATA = DATA_DIR / "numerical"
+MODELS = DATA_DIR / "models"
 
 
 # Download links
